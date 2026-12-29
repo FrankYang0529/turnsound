@@ -1,0 +1,1 @@
+const picker = document.querySelector("select.language"); picker.addEventListener("change", () => location.assign(picker.value + location.hash)); window.addEventListener("pageshow", () => picker.selectedIndex = [...picker.options].findIndex(o => o.defaultSelected));

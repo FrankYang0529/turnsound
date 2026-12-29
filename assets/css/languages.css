@@ -1,0 +1,11 @@
+.language{font:500 14px system-ui;color:#262522;background:white;border:1px solid #ccc;border-radius:4px;padding:8px 4px;cursor:pointer;flex:none}
+.nav__menu{margin-left:auto}
+.nav__links a{white-space:nowrap}
+html:not(:lang(zh)) .btn-img{width:194px}
+html:lang(en) .cards__item p{letter-spacing:0;line-height:1.45}
+html:lang(en) .split__title{letter-spacing:0;font-size:clamp(26px,3.1vw,44px)}
+html:lang(ja) body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;line-break:strict}
+@media(min-width:1025px) and (max-width:1330px){.nav{padding-inline:18px;gap:10px}.nav__links a{font-size:15px;padding-inline:5px}.nav__links,.nav__menu{gap:6px}.nav__social a{width:34px}}
+@media(max-width:1024px){.language{order:1;margin-left:auto}.nav__toggle{order:2;margin-left:0}.nav__menu{order:3}}
+@media(max-width:450px){.nav{gap:6px;padding-inline:12px}.nav__logo img{width:104px;height:auto}.language{font-size:13px}.cards__item p{font-size:13px}}
+html:lang(en) .member__name,html:lang(ja) .member__name{color:var(--brand)}

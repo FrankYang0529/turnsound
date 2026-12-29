@@ -72,9 +72,15 @@
       const want = btn.dataset.tag;
       document.querySelectorAll(".works__item").forEach((item) => {
         const tags = item.dataset.tag.split(",").map((t) => t.trim());
-        item.hidden = want !== "all" && !tags.includes(want);
+        item.hidden = tags.includes("18+") ? want !== "18+" : want !== "all" && !tags.includes(want);
       });
+      const empty = document.querySelector(".works-empty");
+      if (empty) empty.hidden = !!document.querySelector(".works__item:not([hidden])");
     });
+    const category = new URLSearchParams(location.search).get("category");
+    if (category === "gm" || category === "sp" || category === "18+") {
+      filters.querySelector('[data-tag="' + category + '"]').click();
+    }
   }
 
   /* 作品案例：燈箱 */
@@ -88,7 +94,15 @@
     };
 
     document.querySelectorAll(".works__item").forEach((item) => {
-      item.addEventListener("click", () => {
+      if (item.matches(".title-only")) return;
+      if (item.matches("a")) {
+          const cover = item.querySelector("img");
+          const reveal = () => { if (cover.naturalWidth > 160) cover.style.opacity = "1"; };
+          cover.addEventListener("load", reveal);
+          reveal();
+          return;
+        }
+        item.addEventListener("click", () => {
         const { type, src } = item.dataset;
         const el = document.createElement(type === "video" ? "iframe" : "img");
         el.src = type === "video" ? src + "?autoplay=1&rel=0" : src;
